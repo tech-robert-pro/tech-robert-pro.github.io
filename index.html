@@ -16,7 +16,8 @@
         .contact a:hover { text-decoration: underline; }
         section { margin-bottom: 3rem; }
         h2 { font-size: 1.5rem; margin-bottom: 1rem; color: #1a1a1a; border-bottom: 2px solid #2D7A7A; padding-bottom: 0.25rem; display: inline-block; }
-        .stat-card { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 1.5rem; margin: 1rem 0; transition: transform 0.2s; }
+        .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 1rem; }
+        .stat-card { background: white; border: 1px solid #e0e0e0; border-radius: 8px; padding: 1.5rem; transition: transform 0.2s; }
         .stat-card:hover { transform: translateY(-2px); box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
         .stat-number { font-size: 2rem; font-weight: bold; color: #2D7A7A; }
         .stat-label { color: #666; margin-top: 0.25rem; }
@@ -25,6 +26,9 @@
         .case-study p { margin-bottom: 0.75rem; }
         .skills { display: flex; flex-wrap: wrap; gap: 0.5rem; }
         .skill-tag { background: #f0f0f0; padding: 0.5rem 1rem; border-radius: 20px; font-size: 0.9rem; }
+        .archive-list { list-style: none; padding: 0; }
+        .archive-list li { margin-bottom: 0.75rem; }
+        .archive-desc { color: #666; display: block; font-size: 0.95rem; }
         footer { text-align: center; padding: 2rem 0; color: #666; border-top: 1px solid #e0e0e0; margin-top: 3rem; }
         @media (max-width: 600px) { h1 { font-size: 2rem; } .stat-number { font-size: 1.5rem; } }
     </style>
@@ -36,9 +40,9 @@
             <p class="tagline">Technical Writer | Hardware Documentation Specialist | 9 Years Experience</p>
             <div class="contact">
                 <a href="mailto:tech.robert@protonmail.com">Email</a>
-                <span>•</span>
+                <span aria-hidden="true">•</span>
                 <a href="https://www.linkedin.com/in/robert-h-pro/">LinkedIn</a>
-                <span>•</span>
+                <span aria-hidden="true">•</span>
                 <a href="https://github.com/tech-robert-pro">GitHub</a>
             </div>
         </header>
@@ -50,27 +54,29 @@
 
         <section id="impact">
             <h2>Impact by Numbers</h2>
-            <div class="stat-card">
-                <div class="stat-number">900+</div>
-                <div class="stat-label">User manuals shipped over 9 years.</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">100+</div>
-                <div class="stat-label">Documentation deliverables per year.</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">9</div>
-                <div class="stat-label">Years of solo ownership on core documentation suite.</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-number">Multiple</div>
-                <div class="stat-label">Product categories: monitors, projectors, large-format displays, software.</div>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-number">900+</div>
+                    <div class="stat-label">User manuals shipped over 9 years.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">100+</div>
+                    <div class="stat-label">Documentation deliverables per year.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">9</div>
+                    <div class="stat-label">Years of solo ownership on core documentation suite.</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">Multiple</div>
+                    <div class="stat-label">Product categories: monitors, projectors, large-format displays, software.</div>
+                </div>
             </div>
         </section>
 
         <section id="projects">
             <h2>Featured Projects</h2>
-            
+
             <div class="case-study">
                 <h3>Hardware User Manual Suite</h3>
                 <p><strong>Role:</strong> Sole Owner (Start to Finish)</p>
@@ -86,6 +92,7 @@
                 <p><strong>Challenge:</strong> Improve information reach and access speed beyond static PDF distribution.</p>
                 <p><strong>Approach:</strong> Built an online documentation site from scratch using MediaWiki base. Handled all Bootstrap coding, custom templates, CSS, JavaScript, and ensured WCAG accessibility compliance.</p>
                 <p><strong>Outcome:</strong> Live wiki serving as centralized knowledge hub with improved discoverability and search functionality.</p>
+                <p><strong>Evidence:</strong> <a href="https://github.com/tech-robert-pro/wiki-project">Platform Repository →</a></p>
             </div>
 
             <div class="case-study">
@@ -106,7 +113,7 @@
                 <span class="skill-tag">Inkscape</span>
                 <span class="skill-tag">LibreOffice</span>
                 <span class="skill-tag">VSCodium</span>
-                <span class="skill-tag">Linux</span>                
+                <span class="skill-tag">Linux</span>
                 <span class="skill-tag">MediaWiki</span>
                 <span class="skill-tag">HTML/CSS</span>
                 <span class="skill-tag">JavaScript</span>
@@ -122,12 +129,27 @@
         <section id="assets">
             <h2>Document Archive</h2>
             <p>Selected samples organized by product category in GitHub repositories:</p>
-            <ul>
-                <li><a href="https://github.com/tech-robert-pro/documentation-templates">Templates & SOP Guides →</a></li>
-                <li><a href="https://github.com/tech-robert-pro/llm-tool-examples">LLM Tool Examples →</a></li>
-                <li><a href="https://github.com/tech-robert-pro/wiki-project">Documentation Wiki →</a></li>
-                <li><a href="https://github.com/tech-robert-pro/hardware-manual-samples">Hardware Manual Samples →</a></li>
-                <li><a href="https://github.com/tech-robert-pro/terminology-management">Terminology Management →</a></li>
+            <ul class="archive-list">
+                <li>
+                    <a href="https://github.com/tech-robert-pro/documentation-templates">Templates &amp; SOP Guides →</a>
+                    <span class="archive-desc">Reusable template architecture, style guides, and SOPs behind 100+ guides per year.</span>
+                </li>
+                <li>
+                    <a href="https://github.com/tech-robert-pro/hardware-manual-samples">Hardware Manual Samples →</a>
+                    <span class="archive-desc">Sanitized excerpts from 9 years of manuals, with selection rationale.</span>
+                </li>
+                <li>
+                    <a href="https://github.com/tech-robert-pro/wiki-project">Documentation Wiki →</a>
+                    <span class="archive-desc">Custom MediaWiki platform: config, migration process, accessibility testing, maintenance.</span>
+                </li>
+                <li>
+                    <a href="https://github.com/tech-robert-pro/terminology-management">Terminology Management →</a>
+                    <span class="archive-desc">Controlled vocabulary framework with approval workflows and localization handoff.</span>
+                </li>
+                <li>
+                    <a href="https://github.com/tech-robert-pro/llm-tool-examples">LLM Tool Examples →</a>
+                    <span class="archive-desc">Python proof-of-concepts for summarization, FAQ generation, and template population.</span>
+                </li>
             </ul>
         </section>
 
